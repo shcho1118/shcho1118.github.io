@@ -79,7 +79,9 @@ content:
     content:
       - layout: top
         title: DeepSeek Architecture Training Optimization <a name="deepseek_arch_opt"></a>
-        caption: Present
+        caption: Sep 2025
+        link: tech.kakao.com/posts/807
+        link_text: Kakao Tech Blog
         quote: >
           Latency & Memory Optimization for DeepSeek Architecture Training
         description: |
