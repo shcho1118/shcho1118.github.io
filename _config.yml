@@ -225,9 +225,15 @@ content:
     layout: list
     content:
       - layout: top
+        title: NAVER Cloud
+        sub_title: AI Research Engineer
+        caption: Apr 2026 - Present
+        link: www.navercloudcorp.com/
+
+      - layout: top
         title: Kakao Brain (for now, Kakao)
         sub_title: AI Research Engineer
-        caption: Aug 2021 - Present
+        caption: Aug 2021 - Mar 2026
         link: www.kakaocorp.com
         quote: >
           Large-Scale Generative AI Company
