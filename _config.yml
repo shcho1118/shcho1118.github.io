@@ -61,9 +61,9 @@ about_content: | # this will include new lines to allow paragraphs
       Collective Communication, 
       Computer Architecture, 
       CUDA,
+      GPU Kernel DSL (e.g. Triton),
       Parallel Computing,
-      PyTorch,
-      Triton
+      PyTorch
 
 # Write an awesome description about yourself here, this supports markdown, so you can add [links](http://foobar.com) and highlight things <mark>like this</mark>.
 
@@ -77,6 +77,33 @@ content:
   - title: Projects
     layout: list
     content:
+      - layout: top
+        title: Mamba-2 Training Optimization <a name="mamba2_opt"></a>
+        caption: Aug 2026
+        link: clova.ai/en/tech-blog/unlocking-the-potential-of-the-latest-gpus-optimizing-mamba-2-kernels-for-the-b200
+        link_text: CLOVA Tech Blog
+        # additional_links:
+        #   - title: Megatron-LM Pull Request
+        #     icon: fab fa-github
+        #     url: github.com/NVIDIA/Megatron-LM/pull/6808
+        #   - title: Mamba Pull Request
+        #     icon: fab fa-github
+        #     url: github.com/state-spaces/mamba/pull/1012
+        quote: >
+          Computation & Communication Optimization for Mamba-2 Architecture Training
+        description: |
+          * Helion Kernel Backend for Mamba-2 SSD in Mamba
+            * Responsible for adding an opt-in Helion kernel backend for Mamba-2 SSD path to Mamba [(Pull Request)](https://github.com/state-spaces/mamba/pull/1012)
+            * Replaced Triton kernels with custom Helion kernels across forward/backward passes
+            * Implemented offline config autotuning harness and lazy dispatch safe for CUDA Graph and distributed runs
+            * **1.33x** speedup on a single Mamba-2 layer, **1.12x** end-to-end speedup on B200
+          * State-Passing Context Parallelism for Mamba-2 in Megatron-LM
+            * Responsible for adding sequence-sharded Context Parallelism (CP) via state-passing to Megatron-LM [(Pull Request)](https://github.com/NVIDIA/Megatron-LM/pull/6808)
+            * Reduced communication from O(local_sequence) (All-to-All CP) to O(1) (conv halo + SSD state summary), making communication independent of sequence length
+            * Developed load balancing modes including **virtual chunking** to eliminate zigzag<->continuous conversion communication
+            * **1.2x-2.09x** speedup (vs. All-to-All CP) with full CUDA Graph capture support
+          * Keywords: Collective Communication, CUDA, Distributed Training, GPU Kernel DSL (Helion), PyTorch, Training Acceleration
+
       - layout: top
         title: DeepSeek Architecture Training Optimization <a name="deepseek_arch_opt"></a>
         caption: Sep 2025
@@ -128,7 +155,7 @@ content:
           * Developed triton attention kernel for prefix KV caching (also used in chunked prefill)
             * Used inline assembly for fast INT4 -> FP16 (or BF16) dequantization
           * **1.1x-1.63x** speedup, **3.87x** memory saving (vs. xFormers backend)
-          * Keywords: CUDA (especially PTX Assembly), Inference Acceleration, PyTorch, Triton
+          * Keywords: CUDA (especially PTX Assembly), GPU Kernel DSL (Triton), Inference Acceleration, PyTorch
 
       - layout: top
         title: Fused Attention Z-loss <a name="attn_z_loss"></a>
@@ -140,7 +167,7 @@ content:
           * Achieved low latency & minimal memory usage even with long sequence length
             * Leveraged fused attention backward op to optimize computation
           * **7x-14x** speedup, **63x-2900x** memory saving
-          * Keywords: PyTorch, Training Acceleration, Triton
+          * Keywords: GPU Kernel DSL (Triton), PyTorch, Training Acceleration
 
       - layout: top
         title: Marlin w. Scaled Zero-point <a name="marlin_sz"></a>
@@ -201,7 +228,7 @@ content:
             * Linear + Activation (e.g. Sigmoid)
             * Improved computation speed by **reducing memory accesses** through kernel fusion
           * **Improved 30% training speed & memory footprint**
-          * Keywords: CUDA, PyTorch, Training Acceleration, Triton
+          * Keywords: CUDA, GPU Kernel DSL (Triton), PyTorch, Training Acceleration
 
       - layout: top
         title: minDALL-E on Conceptual Captions <a name="mindalle"></a>
