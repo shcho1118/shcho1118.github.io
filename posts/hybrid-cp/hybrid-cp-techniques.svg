@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="452" viewBox="0 0 960 452" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#666666"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#257de0"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#f47230"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="452" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="16" y="30" font-size="16" fill="#191919" font-weight="600">Three CP techniques for a hybrid stack (W=4)</text>
+  <text x="16" y="50" font-size="12" fill="#666666" font-weight="400">How a 3:1 recurrent-to-attention block resolves the zigzag vs. contiguous layout conflict</text>
+
+  <!-- Legend -->
+  <rect x="16" y="68" width="12" height="12" rx="2" fill="#eef5fd" stroke="#257de0" stroke-width="1.2"/>
+  <text x="34" y="78" font-size="11.5" fill="#191919">Contiguous shard / hidden-size relayout</text>
+  <rect x="262" y="68" width="12" height="12" rx="2" fill="#fff4ee" stroke="#f47230" stroke-width="1.2"/>
+  <text x="280" y="78" font-size="11.5" fill="#191919">Zigzag shard / state chain</text>
+  <rect x="444" y="68" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#888888" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="462" y="78" font-size="11.5" fill="#191919">Projected-width all-to-all (Ulysses)</text>
+
+  <!-- ===================== PANEL 1: Head splitting (Ulysses) ===================== -->
+  <rect x="16" y="96" width="298" height="314" rx="6" fill="#fafafa" stroke="#e7e7e7" stroke-width="1"/>
+  <text x="30" y="118" font-size="13" fill="#191919" font-weight="600">1. Head splitting (Ulysses)</text>
+  <text x="30" y="134" font-size="11" fill="#666666">Full sequence per head subset; A2A per recurrent layer</text>
+
+  <!-- Input badge -->
+  <rect x="74" y="146" width="182" height="20" rx="10" fill="#fff4ee" stroke="#f47230" stroke-width="1"/>
+  <text x="165" y="160" font-size="10.5" fill="#c94f14" text-anchor="middle" font-weight="600">Stack shard: Zigzag</text>
+
+  <!-- Recurrent 1..3 collapsed cleanly -->
+  <line x1="165" y1="166" x2="165" y2="177" stroke="#666666" stroke-width="1.2" marker-end="url(#arrow-dark)"/>
+
+  <!-- Repeated box (x3 recurrent layers) -->
+  <rect x="34" y="180" width="262" height="106" rx="5" fill="#ffffff" stroke="#d5d5d5" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="288" y="194" font-size="10" fill="#666666" text-anchor="end" font-weight="600">×3 recurrent layers</text>
+
+  <!-- A2A in -->
+  <rect x="46" y="200" width="238" height="20" rx="3" fill="#f5f5f5" stroke="#888888" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="165" y="213.5" font-size="10.5" fill="#333333" text-anchor="middle">All-to-all in (projected width: q,k,v / zxBCdt)</text>
+
+  <!-- Recurrent kernel -->
+  <rect x="46" y="226" width="238" height="26" rx="4" fill="#ffffff" stroke="#c2c2c2" stroke-width="1.2"/>
+  <text x="165" y="243" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="600">Recurrent layer (full L, heads / W)</text>
+
+  <!-- A2A out -->
+  <rect x="46" y="258" width="238" height="20" rx="3" fill="#f5f5f5" stroke="#888888" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="165" y="271.5" font-size="10.5" fill="#333333" text-anchor="middle">All-to-all out (output width: y / O)</text>
+
+  <!-- Arrow to Attention -->
+  <line x1="165" y1="286" x2="165" y2="300" stroke="#666666" stroke-width="1.2" marker-end="url(#arrow-dark)"/>
+
+  <!-- Attention layer -->
+  <rect x="46" y="303" width="238" height="30" rx="4" fill="#fff4ee" stroke="#f47230" stroke-width="1.2"/>
+  <text x="165" y="322" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="600">Attention (Ring, zigzag)</text>
+
+  <!-- Bottom summary -->
+  <line x1="30" y1="348" x2="300" y2="348" stroke="#e7e7e7" stroke-width="1"/>
+  <text x="30" y="366" font-size="10.5" fill="#191919" font-weight="600">Activations moved:</text>
+  <text x="132" y="366" font-size="10.5" fill="#666666">O(L/W × proj.) × N_rec</text>
+  <text x="30" y="383" font-size="10.5" fill="#191919" font-weight="600">State traffic:</text>
+  <text x="103" y="383" font-size="10.5" fill="#666666">None (single-GPU kernel)</text>
+  <text x="30" y="400" font-size="10.5" fill="#191919" font-weight="600">Constraint:</text>
+  <text x="95" y="400" font-size="10.5" fill="#666666">TP × CP ≤ head / group count</text>
+
+  <!-- ===================== PANEL 2: Contiguous stack (attention-only relayout) ===================== -->
+  <rect x="331" y="96" width="298" height="314" rx="6" fill="#fafafa" stroke="#e7e7e7" stroke-width="1"/>
+  <text x="345" y="118" font-size="13" fill="#191919" font-weight="600">2. Contiguous stack (relayout at attn)</text>
+  <text x="345" y="134" font-size="11" fill="#666666">Recurrent layers stay contiguous; only attention converts</text>
+
+  <!-- Input badge -->
+  <rect x="368" y="146" width="224" height="20" rx="10" fill="#eef5fd" stroke="#257de0" stroke-width="1"/>
+  <text x="480" y="160" font-size="10.5" fill="#1a62b5" text-anchor="middle" font-weight="600">Stack shard: Contiguous (r0 | r1 | r2 | r3)</text>
+
+  <line x1="480" y1="166" x2="480" y2="177" stroke="#257de0" stroke-width="1.2" marker-end="url(#arrow-blue)"/>
+
+  <!-- 3 stacked recurrent layers sharing contiguous layout -->
+  <rect x="349" y="180" width="262" height="78" rx="5" fill="#eef5fd" stroke="#257de0" stroke-width="1.2"/>
+  <text x="480" y="198" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="600">Recurrent ×3 (contiguous state passing)</text>
+  <!-- 4 contiguous chunks with forward arrows -->
+  <rect x="363" y="209" width="46" height="22" rx="3" fill="#ffffff" stroke="#257de0" stroke-width="1"/>
+  <text x="386" y="224" font-size="10.5" fill="#1a62b5" text-anchor="middle" font-weight="600">r0</text>
+  <line x1="409" y1="220" x2="422" y2="220" stroke="#257de0" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+  <rect x="425" y="209" width="46" height="22" rx="3" fill="#ffffff" stroke="#257de0" stroke-width="1"/>
+  <text x="448" y="224" font-size="10.5" fill="#1a62b5" text-anchor="middle" font-weight="600">r1</text>
+  <line x1="471" y1="220" x2="484" y2="220" stroke="#257de0" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+  <rect x="487" y="209" width="46" height="22" rx="3" fill="#ffffff" stroke="#257de0" stroke-width="1"/>
+  <text x="510" y="224" font-size="10.5" fill="#1a62b5" text-anchor="middle" font-weight="600">r2</text>
+  <line x1="533" y1="220" x2="546" y2="220" stroke="#257de0" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+  <rect x="549" y="209" width="46" height="22" rx="3" fill="#ffffff" stroke="#257de0" stroke-width="1"/>
+  <text x="572" y="224" font-size="10.5" fill="#1a62b5" text-anchor="middle" font-weight="600">r3</text>
+  <text x="480" y="248" font-size="10" fill="#1a62b5" text-anchor="middle">No activation movement across recurrent run</text>
+
+  <!-- Relayout to zigzag -->
+  <line x1="480" y1="258" x2="480" y2="268" stroke="#257de0" stroke-width="1.2" marker-end="url(#arrow-blue)"/>
+  <rect x="361" y="270" width="238" height="19" rx="3" fill="#257de0"/>
+  <text x="480" y="283" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="600">Relayout: Contiguous → Zigzag (hidden size)</text>
+
+  <!-- Attention -->
+  <rect x="361" y="294" width="238" height="24" rx="4" fill="#fff4ee" stroke="#f47230" stroke-width="1.2"/>
+  <text x="480" y="310" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="600">Attention (Ring, zigzag)</text>
+
+  <!-- Relayout back -->
+  <rect x="361" y="323" width="238" height="19" rx="3" fill="#257de0"/>
+  <text x="480" y="336" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="600">Relayout: Zigzag → Contiguous (hidden size)</text>
+
+  <!-- Bottom summary -->
+  <line x1="345" y1="348" x2="615" y2="348" stroke="#e7e7e7" stroke-width="1"/>
+  <text x="345" y="366" font-size="10.5" fill="#191919" font-weight="600">Activations moved:</text>
+  <text x="447" y="366" font-size="10.5" fill="#666666">O(L/W × hidden) × 2 N_attn</text>
+  <text x="345" y="383" font-size="10.5" fill="#191919" font-weight="600">State traffic:</text>
+  <text x="418" y="383" font-size="10.5" fill="#666666">O(W) summaries (doc-independent)</text>
+  <text x="345" y="400" font-size="10.5" fill="#191919" font-weight="600">Best for:</text>
+  <text x="396" y="400" font-size="10.5" fill="#257de0" font-weight="600">Packed THD (any doc count)</text>
+
+  <!-- ===================== PANEL 3: Zigzag-preserving state chain ===================== -->
+  <rect x="646" y="96" width="298" height="314" rx="6" fill="#fafafa" stroke="#e7e7e7" stroke-width="1"/>
+  <text x="660" y="118" font-size="13" fill="#191919" font-weight="600">3. Zigzag-preserving state chain</text>
+  <text x="660" y="134" font-size="11" fill="#666666">Recurrent layers consume zigzag directly; zero relayout</text>
+
+  <!-- Input badge -->
+  <rect x="704" y="146" width="182" height="20" rx="10" fill="#fff4ee" stroke="#f47230" stroke-width="1"/>
+  <text x="795" y="160" font-size="10.5" fill="#c94f14" text-anchor="middle" font-weight="600">Stack shard: Zigzag (2W pieces)</text>
+
+  <line x1="795" y1="166" x2="795" y2="177" stroke="#f47230" stroke-width="1.2" marker-end="url(#arrow-orange)"/>
+
+  <!-- Snake chain box -->
+  <rect x="664" y="180" width="262" height="108" rx="5" fill="#fff4ee" stroke="#f47230" stroke-width="1.2"/>
+  <text x="795" y="198" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="600">Recurrent ×3 (2W snake chain)</text>
+
+  <!-- Front row: c0(r0) -> c1(r1) -> c2(r2) -> c3(r3) -->
+  <rect x="676" y="208" width="48" height="22" rx="3" fill="#ffffff" stroke="#f47230" stroke-width="1"/>
+  <text x="700" y="223" font-size="10" fill="#c94f14" text-anchor="middle" font-weight="600">c0 (r0)</text>
+  <line x1="724" y1="219" x2="736" y2="219" stroke="#f47230" stroke-width="1.4" marker-end="url(#arrow-orange)"/>
+
+  <rect x="739" y="208" width="48" height="22" rx="3" fill="#ffffff" stroke="#f47230" stroke-width="1"/>
+  <text x="763" y="223" font-size="10" fill="#c94f14" text-anchor="middle" font-weight="600">c1 (r1)</text>
+  <line x1="787" y1="219" x2="799" y2="219" stroke="#f47230" stroke-width="1.4" marker-end="url(#arrow-orange)"/>
+
+  <rect x="802" y="208" width="48" height="22" rx="3" fill="#ffffff" stroke="#f47230" stroke-width="1"/>
+  <text x="826" y="223" font-size="10" fill="#c94f14" text-anchor="middle" font-weight="600">c2 (r2)</text>
+  <line x1="850" y1="219" x2="862" y2="219" stroke="#f47230" stroke-width="1.4" marker-end="url(#arrow-orange)"/>
+
+  <rect x="865" y="208" width="48" height="22" rx="3" fill="#ffffff" stroke="#f47230" stroke-width="1"/>
+  <text x="889" y="223" font-size="10" fill="#c94f14" text-anchor="middle" font-weight="600">c3 (r3)</text>
+
+  <!-- U-turn on r3 (local) -->
+  <line x1="889" y1="230" x2="889" y2="245" stroke="#f47230" stroke-width="1.4" marker-end="url(#arrow-orange)"/>
+  <text x="916" y="241" font-size="9" fill="#c94f14" text-anchor="end">local</text>
+
+  <!-- Back row: c7(r0) <- c6(r1) <- c5(r2) <- c4(r3) -->
+  <rect x="865" y="248" width="48" height="22" rx="3" fill="#ffe4d6" stroke="#f47230" stroke-width="1"/>
+  <text x="889" y="263" font-size="10" fill="#c94f14" text-anchor="middle" font-weight="600">c4 (r3)</text>
+  <line x1="865" y1="259" x2="853" y2="259" stroke="#f47230" stroke-width="1.4" marker-end="url(#arrow-orange)"/>
+
+  <rect x="802" y="248" width="48" height="22" rx="3" fill="#ffe4d6" stroke="#f47230" stroke-width="1"/>
+  <text x="826" y="263" font-size="10" fill="#c94f14" text-anchor="middle" font-weight="600">c5 (r2)</text>
+  <line x1="802" y1="259" x2="790" y2="259" stroke="#f47230" stroke-width="1.4" marker-end="url(#arrow-orange)"/>
+
+  <rect x="739" y="248" width="48" height="22" rx="3" fill="#ffe4d6" stroke="#f47230" stroke-width="1"/>
+  <text x="763" y="263" font-size="10" fill="#c94f14" text-anchor="middle" font-weight="600">c6 (r1)</text>
+  <line x1="739" y1="259" x2="727" y2="259" stroke="#f47230" stroke-width="1.4" marker-end="url(#arrow-orange)"/>
+
+  <rect x="676" y="248" width="48" height="22" rx="3" fill="#ffe4d6" stroke="#f47230" stroke-width="1"/>
+  <text x="700" y="263" font-size="10" fill="#c94f14" text-anchor="middle" font-weight="600">c7 (r0)</text>
+
+  <text x="795" y="282" font-size="10" fill="#c94f14" text-anchor="middle">All-gather 2W summaries; scan in global order</text>
+
+  <!-- Arrow to Attention -->
+  <line x1="795" y1="288" x2="795" y2="300" stroke="#f47230" stroke-width="1.2" marker-end="url(#arrow-orange)"/>
+
+  <!-- Attention layer -->
+  <rect x="676" y="303" width="238" height="30" rx="4" fill="#fff4ee" stroke="#f47230" stroke-width="1.2"/>
+  <text x="795" y="322" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="600">Attention (Ring, zigzag)</text>
+
+  <!-- Bottom summary -->
+  <line x1="660" y1="348" x2="930" y2="348" stroke="#e7e7e7" stroke-width="1"/>
+  <text x="660" y="366" font-size="10.5" fill="#191919" font-weight="600">Activations moved:</text>
+  <text x="762" y="366" font-size="10.5" fill="#2e7d32" font-weight="600">None</text>
+  <text x="660" y="383" font-size="10.5" fill="#191919" font-weight="600">State traffic:</text>
+  <text x="733" y="383" font-size="10.5" fill="#666666">2(W−1) summaries / sequence</text>
+  <text x="660" y="400" font-size="10.5" fill="#191919" font-weight="600">Best for:</text>
+  <text x="711" y="400" font-size="10.5" fill="#c94f14" font-weight="600">Padded SBHD (default)</text>
+
+  <!-- Footer note -->
+  <text x="16" y="432" font-size="10.5" fill="#666666">Panel 2 shows the optimized contiguous-stack variant (Megatron-LM main @ ca20760). Panel 3 covers virtual (Megatron #6808) and snake chain (FLA #1221).</text>
+</svg>

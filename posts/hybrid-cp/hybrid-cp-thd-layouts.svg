@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#257de0"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#16a085"/>
+    </marker>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#f47230"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="16" y="30" font-size="16" fill="#191919" font-weight="600">Packed THD layouts under CP (W=4, 3 packed documents)</text>
+  <text x="16" y="50" font-size="12" fill="#666666">Why per-document zigzag scales recurrent state traffic with document count while global zigzag and contiguous stay constant</text>
+
+  <!-- Packed stream reference bar -->
+  <text x="16" y="81" font-size="11" fill="#666666" font-weight="600">Packed stream:</text>
+  <rect x="108" y="68" width="210" height="18" rx="3" fill="#257de0"/>
+  <text x="213" y="81" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="600">Doc A (long)</text>
+  <rect x="322" y="68" width="126" height="18" rx="3" fill="#16a085"/>
+  <text x="385" y="81" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="600">Doc B (medium)</text>
+  <rect x="452" y="68" width="84" height="18" rx="3" fill="#f47230"/>
+  <text x="494" y="81" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="600">Doc C</text>
+  <text x="550" y="81" font-size="11" fill="#666666">→ sharded across Rank 0 .. Rank 3</text>
+
+  <!-- Column headers for Ranks -->
+  <text x="214" y="109" font-size="11" fill="#666666" text-anchor="middle" font-weight="600">Rank 0</text>
+  <text x="354" y="109" font-size="11" fill="#666666" text-anchor="middle" font-weight="600">Rank 1</text>
+  <text x="494" y="109" font-size="11" fill="#666666" text-anchor="middle" font-weight="600">Rank 2</text>
+  <text x="634" y="109" font-size="11" fill="#666666" text-anchor="middle" font-weight="600">Rank 3</text>
+  <text x="830" y="109" font-size="11" fill="#666666" text-anchor="middle" font-weight="600">Recurrent state traffic</text>
+
+  <!-- ===================== ROW 1: Per-document zigzag ===================== -->
+  <rect x="16" y="118" width="928" height="84" rx="6" fill="#fff9f6" stroke="#f5cbb6" stroke-width="1"/>
+  <text x="28" y="142" font-size="12" fill="#191919" font-weight="600">Per-document</text>
+  <text x="28" y="158" font-size="12" fill="#191919" font-weight="600">zigzag</text>
+  <text x="28" y="176" font-size="10" fill="#666666">(TE THD CP)</text>
+
+  <!-- Rank boxes for Row 1: each rank gets A(f,b), B(f,b), C(f,b) -->
+  <!-- Rank 0 -->
+  <rect x="154" y="130" width="120" height="46" rx="4" fill="#ffffff" stroke="#c2c2c2" stroke-width="1"/>
+  <rect x="160" y="136" width="22" height="15" rx="2" fill="#257de0"/>
+  <rect x="184" y="136" width="22" height="15" rx="2" fill="#82b6f0"/>
+  <rect x="210" y="136" width="14" height="15" rx="2" fill="#16a085"/>
+  <rect x="226" y="136" width="14" height="15" rx="2" fill="#77cfc0"/>
+  <rect x="244" y="136" width="10" height="15" rx="2" fill="#f47230"/>
+  <rect x="256" y="136" width="10" height="15" rx="2" fill="#f9b38e"/>
+  <text x="214" y="166" font-size="9.5" fill="#666666" text-anchor="middle">A0,A7 | B0,B7 | C0,C7</text>
+
+  <!-- Rank 1 -->
+  <rect x="294" y="130" width="120" height="46" rx="4" fill="#ffffff" stroke="#c2c2c2" stroke-width="1"/>
+  <rect x="300" y="136" width="22" height="15" rx="2" fill="#257de0"/>
+  <rect x="324" y="136" width="22" height="15" rx="2" fill="#82b6f0"/>
+  <rect x="350" y="136" width="14" height="15" rx="2" fill="#16a085"/>
+  <rect x="366" y="136" width="14" height="15" rx="2" fill="#77cfc0"/>
+  <rect x="384" y="136" width="10" height="15" rx="2" fill="#f47230"/>
+  <rect x="396" y="136" width="10" height="15" rx="2" fill="#f9b38e"/>
+  <text x="354" y="166" font-size="9.5" fill="#666666" text-anchor="middle">A1,A6 | B1,B6 | C1,C6</text>
+
+  <!-- Rank 2 -->
+  <rect x="434" y="130" width="120" height="46" rx="4" fill="#ffffff" stroke="#c2c2c2" stroke-width="1"/>
+  <rect x="440" y="136" width="22" height="15" rx="2" fill="#257de0"/>
+  <rect x="464" y="136" width="22" height="15" rx="2" fill="#82b6f0"/>
+  <rect x="490" y="136" width="14" height="15" rx="2" fill="#16a085"/>
+  <rect x="506" y="136" width="14" height="15" rx="2" fill="#77cfc0"/>
+  <rect x="524" y="136" width="10" height="15" rx="2" fill="#f47230"/>
+  <rect x="536" y="136" width="10" height="15" rx="2" fill="#f9b38e"/>
+  <text x="494" y="166" font-size="9.5" fill="#666666" text-anchor="middle">A2,A5 | B2,B5 | C2,C5</text>
+
+  <!-- Rank 3 -->
+  <rect x="574" y="130" width="120" height="46" rx="4" fill="#ffffff" stroke="#c2c2c2" stroke-width="1"/>
+  <rect x="580" y="136" width="22" height="15" rx="2" fill="#257de0"/>
+  <rect x="604" y="136" width="22" height="15" rx="2" fill="#82b6f0"/>
+  <rect x="630" y="136" width="14" height="15" rx="2" fill="#16a085"/>
+  <rect x="646" y="136" width="14" height="15" rx="2" fill="#77cfc0"/>
+  <rect x="664" y="136" width="10" height="15" rx="2" fill="#f47230"/>
+  <rect x="676" y="136" width="10" height="15" rx="2" fill="#f9b38e"/>
+  <text x="634" y="166" font-size="9.5" fill="#666666" text-anchor="middle">A3,A4 | B3,B4 | C3,C4</text>
+
+  <!-- 3 colored arrows between EVERY pair of ranks -->
+  <!-- r0 <-> r1 -->
+  <line x1="274" y1="142" x2="292" y2="142" stroke="#257de0" stroke-width="1.4" marker-end="url(#arr-a)"/>
+  <line x1="274" y1="152" x2="292" y2="152" stroke="#16a085" stroke-width="1.4" marker-end="url(#arr-b)"/>
+  <line x1="274" y1="162" x2="292" y2="162" stroke="#f47230" stroke-width="1.4" marker-end="url(#arr-c)"/>
+  <!-- r1 <-> r2 -->
+  <line x1="414" y1="142" x2="432" y2="142" stroke="#257de0" stroke-width="1.4" marker-end="url(#arr-a)"/>
+  <line x1="414" y1="152" x2="432" y2="152" stroke="#16a085" stroke-width="1.4" marker-end="url(#arr-b)"/>
+  <line x1="414" y1="162" x2="432" y2="162" stroke="#f47230" stroke-width="1.4" marker-end="url(#arr-c)"/>
+  <!-- r2 <-> r3 -->
+  <line x1="554" y1="142" x2="572" y2="142" stroke="#257de0" stroke-width="1.4" marker-end="url(#arr-a)"/>
+  <line x1="554" y1="152" x2="572" y2="152" stroke="#16a085" stroke-width="1.4" marker-end="url(#arr-b)"/>
+  <line x1="554" y1="162" x2="572" y2="162" stroke="#f47230" stroke-width="1.4" marker-end="url(#arr-c)"/>
+
+  <text x="424" y="193" font-size="10" fill="#c94f14" text-anchor="middle">Every document crosses every rank boundary (front + back)</text>
+
+  <!-- Right metric box Row 1 -->
+  <text x="830" y="148" font-size="11.5" fill="#c94f14" text-anchor="middle" font-weight="600">2(W−1) × N_docs summaries</text>
+  <text x="830" y="166" font-size="10.5" fill="#666666" text-anchor="middle">Scales linearly with doc count</text>
+  <text x="830" y="182" font-size="10" fill="#666666" text-anchor="middle">Attention: native TE THD CP</text>
+
+  <!-- ===================== ROW 2: Global zigzag ===================== -->
+  <rect x="16" y="212" width="928" height="84" rx="6" fill="#fafafa" stroke="#e7e7e7" stroke-width="1"/>
+  <text x="28" y="236" font-size="12" fill="#191919" font-weight="600">Global</text>
+  <text x="28" y="252" font-size="12" fill="#191919" font-weight="600">zigzag</text>
+  <text x="28" y="270" font-size="10" fill="#666666">(FLA #1221)</text>
+
+  <!-- Stream cut into 8 global chunks:
+       c0=A, c1=A, c2=A, c3=A+B, c4=B, c5=B, c6=B+C, c7=C
+       r0: c0(A) | c7(C)
+       r1: c1(A) | c6(B+C)
+       r2: c2(A) | c5(B)
+       r3: c3(A+B) | c4(B) -->
+  <!-- Rank 0 -->
+  <rect x="154" y="224" width="120" height="46" rx="4" fill="#ffffff" stroke="#c2c2c2" stroke-width="1"/>
+  <rect x="162" y="231" width="50" height="15" rx="2" fill="#257de0"/>
+  <rect x="216" y="231" width="50" height="15" rx="2" fill="#f47230"/>
+  <text x="214" y="261" font-size="9.5" fill="#666666" text-anchor="middle">c0 (A) | c7 (C)</text>
+
+  <!-- Rank 1 -->
+  <rect x="294" y="224" width="120" height="46" rx="4" fill="#ffffff" stroke="#c2c2c2" stroke-width="1"/>
+  <rect x="302" y="231" width="50" height="15" rx="2" fill="#257de0"/>
+  <rect x="356" y="231" width="24" height="15" rx="2" fill="#16a085"/>
+  <rect x="382" y="231" width="24" height="15" rx="2" fill="#f47230"/>
+  <text x="354" y="261" font-size="9.5" fill="#666666" text-anchor="middle">c1 (A) | c6 (B,C)</text>
+
+  <!-- Rank 2 -->
+  <rect x="434" y="224" width="120" height="46" rx="4" fill="#ffffff" stroke="#c2c2c2" stroke-width="1"/>
+  <rect x="442" y="231" width="50" height="15" rx="2" fill="#257de0"/>
+  <rect x="496" y="231" width="50" height="15" rx="2" fill="#16a085"/>
+  <text x="494" y="261" font-size="9.5" fill="#666666" text-anchor="middle">c2 (A) | c5 (B)</text>
+
+  <!-- Rank 3 -->
+  <rect x="574" y="224" width="120" height="46" rx="4" fill="#ffffff" stroke="#c2c2c2" stroke-width="1"/>
+  <rect x="582" y="231" width="32" height="15" rx="2" fill="#257de0"/>
+  <rect x="616" y="231" width="16" height="15" rx="2" fill="#16a085"/>
+  <rect x="636" y="231" width="50" height="15" rx="2" fill="#16a085"/>
+  <text x="634" y="261" font-size="9.5" fill="#666666" text-anchor="middle">c3 (A,B) | c4 (B)</text>
+
+  <!-- Only 1 boundary doc per chain link -->
+  <line x1="274" y1="241" x2="292" y2="241" stroke="#257de0" stroke-width="1.5" marker-end="url(#arr-a)"/>
+  <line x1="292" y1="252" x2="274" y2="252" stroke="#f47230" stroke-width="1.5" marker-end="url(#arr-c)"/>
+
+  <line x1="414" y1="241" x2="432" y2="241" stroke="#257de0" stroke-width="1.5" marker-end="url(#arr-a)"/>
+  <line x1="432" y1="252" x2="414" y2="252" stroke="#16a085" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+  <line x1="554" y1="241" x2="572" y2="241" stroke="#257de0" stroke-width="1.5" marker-end="url(#arr-a)"/>
+  <line x1="572" y1="252" x2="554" y2="252" stroke="#16a085" stroke-width="1.5" marker-end="url(#arr-b)"/>
+
+  <text x="424" y="287" font-size="10" fill="#666666" text-anchor="middle">At most 1 document crosses each chunk boundary (new doc resets A=0)</text>
+
+  <!-- Right metric box Row 2 -->
+  <text x="830" y="242" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="600">2(W−1) summaries (constant)</text>
+  <text x="830" y="260" font-size="10.5" fill="#666666" text-anchor="middle">Independent of doc count</text>
+  <text x="830" y="276" font-size="10" fill="#c94f14" text-anchor="middle">Obstacle: TE attention lacks support</text>
+
+  <!-- ===================== ROW 3: Contiguous stack ===================== -->
+  <rect x="16" y="306" width="928" height="84" rx="6" fill="#f3f8fe" stroke="#b8d5f7" stroke-width="1"/>
+  <text x="28" y="330" font-size="12" fill="#191919" font-weight="600">Contiguous</text>
+  <text x="28" y="346" font-size="12" fill="#191919" font-weight="600">stack</text>
+  <text x="28" y="364" font-size="10" fill="#1a62b5" font-weight="600">(THD default)</text>
+
+  <!-- Rank 0: A[0:half] -->
+  <rect x="154" y="318" width="120" height="46" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.2"/>
+  <rect x="162" y="325" width="104" height="15" rx="2" fill="#257de0"/>
+  <text x="214" y="355" font-size="9.5" fill="#1a62b5" text-anchor="middle">Doc A (part 1)</text>
+
+  <!-- Rank 1: A[half:end] + B[0:start] -->
+  <rect x="294" y="318" width="120" height="46" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.2"/>
+  <rect x="302" y="325" width="76" height="15" rx="2" fill="#257de0"/>
+  <rect x="380" y="325" width="26" height="15" rx="2" fill="#16a085"/>
+  <text x="354" y="355" font-size="9.5" fill="#1a62b5" text-anchor="middle">Doc A (end) | Doc B</text>
+
+  <!-- Rank 2: B[mid:end] + C[start] -->
+  <rect x="434" y="318" width="120" height="46" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.2"/>
+  <rect x="442" y="325" width="84" height="15" rx="2" fill="#16a085"/>
+  <rect x="528" y="325" width="18" height="15" rx="2" fill="#f47230"/>
+  <text x="494" y="355" font-size="9.5" fill="#1a62b5" text-anchor="middle">Doc B (end) | Doc C</text>
+
+  <!-- Rank 3: C[rest] -->
+  <rect x="574" y="318" width="120" height="46" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="1.2"/>
+  <rect x="582" y="325" width="104" height="15" rx="2" fill="#f47230"/>
+  <text x="634" y="355" font-size="9.5" fill="#1a62b5" text-anchor="middle">Doc C (rest)</text>
+
+  <!-- Single forward boundary arrows -->
+  <line x1="274" y1="341" x2="292" y2="341" stroke="#257de0" stroke-width="1.6" marker-end="url(#arr-a)"/>
+  <line x1="414" y1="341" x2="432" y2="341" stroke="#16a085" stroke-width="1.6" marker-end="url(#arr-b)"/>
+  <line x1="554" y1="341" x2="572" y2="341" stroke="#f47230" stroke-width="1.6" marker-end="url(#arr-c)"/>
+
+  <text x="424" y="381" font-size="10" fill="#1a62b5" text-anchor="middle">1 summary per rank; attention layers convert to per-doc zigzag at boundaries only</text>
+
+  <!-- Right metric box Row 3 -->
+  <text x="830" y="336" font-size="11.5" fill="#1a62b5" text-anchor="middle" font-weight="600">(W−1) summaries (constant)</text>
+  <text x="830" y="354" font-size="10.5" fill="#666666" text-anchor="middle">Independent of doc count</text>
+  <text x="830" y="370" font-size="10" fill="#1a62b5" text-anchor="middle">Works with TE THD attention</text>
+
+  <!-- Footer -->
+  <text x="16" y="408" font-size="10.5" fill="#666666">Arrows show boundary state dependencies across ranks. Documents starting and ending inside a single rank require no inter-rank state communication.</text>
+</svg>

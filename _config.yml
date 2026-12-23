@@ -20,7 +20,7 @@ darkmode: false
 
 # Social links
 # twitter_username: jekyllrb
-# github_username: shcho1118
+github_username: shcho1118
 # stackoverflow_username: "00000001"
 # dribbble_username: jekyll
 # facebook_username: jekyll
@@ -52,17 +52,17 @@ orcid_username: 0009-0002-9511-5347
 # about_title: About Me (Use this to override about section title)
 # about_profile_image: Directory of profile image (eg. images/profile.jpg)
 about_content: | # this will include new lines to allow paragraphs
-  I'm interested in all technologies that **make AI fast & realistic** (Distributed Training, GPU Kernel, Compiler, NPU, etc.). 
-  My role is **accelerating training and inference** to improve generative AI performance in a variety of fields. 
-  I've worked on **optimizing training costs** in T2I and Bio, 
-  and recently **made major contributions to popular acceleration frameworks (e.g. FlashAttention, Optimum Quanto)** by developing custom GPU kernels for LLM.
-  
+  I'm interested in all technologies that **make AI fast & realistic** (Distributed Training, GPU Kernel, Compiler, NPU, etc.).
+  My role is **accelerating training and inference** to improve generative AI performance across large-scale workloads.
+  I've worked on **optimizing training costs** across LLMs, T2I, and Bio,
+  and contributed custom GPU kernels and distributed training optimizations to open-source frameworks including **Megatron-LM, Mamba, FlashAttention, vLLM, and Optimum Quanto**.
+
   **Skills**:
-      Collective Communication, 
-      Computer Architecture, 
+      Collective Communication,
+      Computer Architecture,
       CUDA,
-      GPU Kernel DSL (e.g. Triton),
-      Parallel Computing,
+      Distributed Training (CP, SP, TP, FSDP),
+      GPU Kernel DSL (Triton, Helion),
       PyTorch
 
 # Write an awesome description about yourself here, this supports markdown, so you can add [links](http://foobar.com) and highlight things <mark>like this</mark>.
@@ -100,8 +100,9 @@ content:
           * State-Passing Context Parallelism for Mamba-2 in Megatron-LM
             * Responsible for adding sequence-sharded Context Parallelism (CP) via state-passing to Megatron-LM [(Pull Request)](https://github.com/NVIDIA/Megatron-LM/pull/6808)
             * Reduced communication from O(local_sequence) (All-to-All CP) to O(1) (conv halo + SSD state summary), making communication independent of sequence length
-            * Developed load balancing modes including **virtual chunking** to eliminate zigzag<->continuous conversion communication
+            * Developed load balancing modes including **virtual chunking** to eliminate zigzag<->contiguous conversion communication
             * **1.2x-2.09x** speedup (vs. All-to-All CP) with full CUDA Graph capture support
+            * Related deep-dive post: [How Context Parallelism Changes from Full Attention to Hybrid Models](https://shcho1118.github.io/posts/hybrid-cp/)
           * Keywords: Collective Communication, CUDA, Distributed Training, GPU Kernel DSL (Helion), PyTorch, Training Acceleration
 
       - layout: top
@@ -173,7 +174,7 @@ content:
         title: Marlin w. Scaled Zero-point <a name="marlin_sz"></a>
         caption: Jun 2024
         link: github.com/shcho1118/marlin-scaled-zero-point
-        link_text: Github Repository
+        link_text: GitHub Repository
         additional_links:
           - title: Report
             icon: fas fa-globe
@@ -193,7 +194,7 @@ content:
         link: pli.princeton.edu/blog/2024/alibi-flashattention-speeding-alibi-3-5x-hardware-efficient-implementation
         link_text: Princeton Language and Intelligence (PLI) Blog
         additional_links:
-          - title: Github Pull Request
+          - title: GitHub Pull Request
             icon: fab fa-github
             url: github.com/Dao-AILab/flash-attention/pull/540
           - title: Kakao Brain Blog
@@ -202,7 +203,7 @@ content:
         quote: >
           Speeding up ALiBi by 3-5x with a hardware-efficient implementation
         description: |
-          * Responsible for implementing [ALiBi](https://arxiv.org/abs/2108.12409) inside FlashAttention-2 w. hardware-efficient manner
+          * Responsible for implementing [ALiBi](https://arxiv.org/abs/2108.12409) inside FlashAttention-2 in a hardware-efficient manner
           * Dramatically reduced # memory accesses required to apply ALiBi compared to before, making **3-5x faster**
           * Keywords: CUDA (especially CUTLASS), PyTorch, Training Acceleration
       
@@ -210,7 +211,7 @@ content:
         title: Solvent <a name="solvent"></a>
         caption: Jul 2023
         link: github.com/kakaobrain/solvent
-        link_text: Github Repository
+        link_text: GitHub Repository
         # additional_links:
         #   - title: Publication
         #     icon: fas fa-globe
@@ -219,11 +220,11 @@ content:
           A Framework for Protein Folding
         description: |
           * Responsible for optimizing AI training (especially developing & applying custom kernels)
-          * xFormers memory-efficient attention w. bias-related optimizations via CUDA profiling
+          * xFormers memory-efficient attention with bias-related optimizations via CUDA profiling
             * Multiple attention biases were previously memory discontinuous due to permutation and had different shapes, causing broadcast on reduction
             * Through CUDA profiling, discovered unnecessary memory rearrangements
             * Reordered memory rearrangements and reduction operations, **saving 256x memory accesses**
-          * Operation fusion w. Triton
+          * Operation fusion with Triton
             * LayerNorm with chunking to take advantage of shapes that work more efficiently
             * Linear + Activation (e.g. Sigmoid)
             * Improved computation speed by **reducing memory accesses** through kernel fusion
@@ -234,19 +235,48 @@ content:
         title: minDALL-E on Conceptual Captions <a name="mindalle"></a>
         caption: Dec 2021
         link: github.com/kakaobrain/mindall-e
-        link_text: Github Repository
+        link_text: GitHub Repository
         quote: >
           1.3B Text-to-image Generation Model Trained on 14 Million Image-text Pairs for Non-commercial Purposes
         description: |
           * Responsible for optimizing AI training (computation, communication, etc.)
           * Computation optimization (especially for attention) via CUDA profiling
-          * Communication optimization (especially for distributed training) w. ZeRO-3 (or FSDP) + PowerSGD
+          * Communication optimization (especially for distributed training) with ZeRO-3 (or FSDP) + PowerSGD
             * Reproduced distributed training technique mentioned in [DALL-E](https://arxiv.org/abs/2102.12092)
             * **Reduced memory footprint** for training with FSDP & **solved inter-node network bandwidth bottleneck** by introducing PowerSGD
             * **Presentation**: [코끼리를 GPU에 넣는 법 (Elephant in GPU)](https://speakerdeck.com/kakao/koggirireul-gpue-neohneun-beob), 
                             if(kakao)2022, 
                             Dec 9, 2022
           * Keywords: Collective Communication, CUDA, PyTorch, Training Acceleration
+
+  - title: Writing
+    layout: list
+    content:
+      - layout: top
+        title: How Context Parallelism Changes from Full Attention to Hybrid Models
+        caption: Dec 2026
+        link: shcho1118.github.io/posts/hybrid-cp/
+        link_text: Blog Post
+        quote: >
+          Tracing how context parallelism shifts from communication volume to layout compatibility across full attention, recurrent layers (Mamba-2, GDN, KDA), hybrid models, and SBHD vs. packed THD.
+
+      - layout: top
+        title: Unlocking the Potential of the Latest GPUs — Optimizing Mamba-2 Kernels for the B200
+        caption: Aug 2026
+        link: clova.ai/en/tech-blog/unlocking-the-potential-of-the-latest-gpus-optimizing-mamba-2-kernels-for-the-b200
+        link_text: CLOVA Tech Blog
+
+      - layout: top
+        title: DeepSeek Architecture Training Optimization
+        caption: Sep 2025
+        link: tech.kakao.com/posts/807
+        link_text: Kakao Tech Blog
+
+      - layout: top
+        title: ALiBi FlashAttention — Speeding up ALiBi 3-5x with a Hardware-Efficient Implementation
+        caption: Jan 2024
+        link: pli.princeton.edu/blog/2024/alibi-flashattention-speeding-alibi-3-5x-hardware-efficient-implementation
+        link_text: Princeton PLI Blog
 
   - title: Experience
     layout: list
@@ -256,9 +286,12 @@ content:
         sub_title: AI Research Engineer
         caption: Apr 2026 - Present
         link: www.navercloudcorp.com/
+        description: |
+          * Large-Scale Hybrid LLM Training Optimization
+            * Optimizing computation and collective communication (Context Parallelism, custom GPU kernels) for hybrid and SSM-based architectures such as Mamba-2 on next-generation GPUs (B200).
 
       - layout: top
-        title: Kakao Brain (for now, Kakao)
+        title: Kakao Brain (now Kakao)
         sub_title: AI Research Engineer
         caption: Aug 2021 - Mar 2026
         link: www.kakaocorp.com
