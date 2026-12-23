@@ -8,27 +8,57 @@
   <meta name="description" content="{{ page.description }}">
   {% endif %}
   <link rel="shortcut icon" type="image/x-icon" href="{{ '/images/favicon.ico' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
     onload="renderMathInElement(document.body, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false });"></script>
   <style>
     :root {
-      --text: #191919;
+      --bg: #ffffff;
+      --bg-subtle: #f5f5f5;
+      --text: #333333;
       --muted: #666666;
-      --border: #e5e7eb;
-      --bg-subtle: #f8f9fa;
-      --link: #257de0;
-      --link-hover: #1a62b5;
+      --border: #e0e0e0;
+      --link: #477dca;
+      --link-hover: #2c5999;
+      --img-bg: #ffffff;
     }
+    {% if site.darkmode == true %}
+    :root {
+      --bg: #222222;
+      --bg-subtle: #2c2c2c;
+      --text: #e6e6e6;
+      --muted: #a8a8a8;
+      --border: #3d3d3d;
+      --link: #477dca;
+      --link-hover: #6da0e8;
+      --img-bg: #ffffff;
+    }
+    {% elsif site.darkmode != "never" %}
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #222222;
+        --bg-subtle: #2c2c2c;
+        --text: #e6e6e6;
+        --muted: #a8a8a8;
+        --border: #3d3d3d;
+        --link: #477dca;
+        --link-hover: #6da0e8;
+        --img-bg: #ffffff;
+      }
+    }
+    {% endif %}
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 0;
-      background: #ffffff;
+      background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-size: 16.5px;
+      font-family: Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 16px;
       line-height: 1.72;
       -webkit-font-smoothing: antialiased;
     }
@@ -58,9 +88,9 @@
     h1 {
       font-size: 2rem;
       line-height: 1.25;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
       margin: 0 0 12px;
-      font-weight: 700;
+      font-weight: 500;
     }
     h2 {
       font-size: 1.42rem;
@@ -68,18 +98,18 @@
       margin: 2.4rem 0 0.85rem;
       padding-bottom: 0.35rem;
       border-bottom: 1px solid var(--border);
-      font-weight: 650;
+      font-weight: 500;
     }
     h3 {
       font-size: 1.15rem;
       line-height: 1.35;
       margin: 1.8rem 0 0.6rem;
-      font-weight: 650;
+      font-weight: 500;
     }
     h4 {
       font-size: 1.02rem;
       margin: 1.4rem 0 0.5rem;
-      font-weight: 650;
+      font-weight: 500;
     }
     p { margin: 0 0 1.05rem; }
     a {
@@ -123,8 +153,10 @@
       max-width: 100%;
       height: auto;
       margin: 1.5rem auto 0.75rem;
+      background: var(--img-bg);
+      padding: 6px;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
     }
     table {
       width: 100%;
@@ -143,7 +175,7 @@
     }
     th {
       background: var(--bg-subtle);
-      font-weight: 600;
+      font-weight: 500;
       white-space: nowrap;
     }
     blockquote {
@@ -168,7 +200,7 @@
       justify-content: space-between;
     }
     @media (max-width: 640px) {
-      body { font-size: 15.5px; }
+      body { font-size: 15px; }
       main { padding: 28px 16px 64px; }
       h1 { font-size: 1.65rem; }
       h2 { font-size: 1.28rem; }
