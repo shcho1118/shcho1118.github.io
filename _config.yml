@@ -261,24 +261,6 @@ content:
         link: shcho1118.github.io/posts/hybrid-cp/
         link_text: Blog Post
 
-      - layout: top
-        title: Unlocking the Potential of the Latest GPUs — Optimizing Mamba-2 Kernels for the B200
-        caption: Aug 2026
-        link: clova.ai/en/tech-blog/unlocking-the-potential-of-the-latest-gpus-optimizing-mamba-2-kernels-for-the-b200
-        link_text: CLOVA Tech Blog
-
-      - layout: top
-        title: DeepSeek Architecture Training Optimization
-        caption: Sep 2025
-        link: tech.kakao.com/posts/807
-        link_text: Kakao Tech Blog
-
-      - layout: top
-        title: ALiBi FlashAttention — Speeding up ALiBi 3-5x with a Hardware-Efficient Implementation
-        caption: Jan 2024
-        link: pli.princeton.edu/blog/2024/alibi-flashattention-speeding-alibi-3-5x-hardware-efficient-implementation
-        link_text: Princeton PLI Blog
-
   - title: Experience
     layout: list
     content:
