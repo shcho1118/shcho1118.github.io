@@ -257,8 +257,6 @@ content:
         caption: Dec 2026
         link: shcho1118.github.io/posts/hybrid-cp/
         link_text: Blog Post
-        quote: >
-          Tracing how context parallelism shifts from communication volume to layout compatibility across full attention, recurrent layers (Mamba-2, GDN, KDA), hybrid models, and SBHD vs. packed THD.
 
       - layout: top
         title: Unlocking the Potential of the Latest GPUs — Optimizing Mamba-2 Kernels for the B200
