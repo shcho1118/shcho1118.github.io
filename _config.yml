@@ -105,8 +105,8 @@ content:
             * Related deep-dive post: [How Context Parallelism Changes from Full Attention to Hybrid Models](https://shcho1118.github.io/posts/hybrid-cp/)
           * Packing-Invariant Varlen SSD Training for Mamba-2 in Megatron-LM
             * Responsible for adding varlen SSD backward Triton kernels and a packing-invariant packed (THD) training path to Megatron-LM [(Pull Request)](https://github.com/NVIDIA/Megatron-LM/pull/8854)
-            * Implemented in-tree varlen SSD backward kernels (`cu_chunk_seqlens` chunk addressing, int64 offsets) and a fused split + conv1d + varlen SSD autograd function with conv1d recomputation
-            * Integrated into `MambaMixer` with cached per-microbatch chunk layouts, achieving **bitwise packing invariance** (verified up to 8 GPUs with TP/CP/SP) and **bit-exact determinism** (ordered workspaces in deterministic mode)
+            * Implemented in-tree varlen SSD backward kernels (cu_chunk_seqlens chunk addressing, int64 offsets) and a fused split + conv1d + varlen SSD autograd function with conv1d recomputation
+            * Integrated into MambaMixer with cached per-microbatch chunk layouts, achieving **bitwise packing invariance** (verified up to 8 GPUs with TP/CP/SP) and **bit-exact determinism** (ordered workspaces in deterministic mode)
           * Keywords: Collective Communication, CUDA, Distributed Training, GPU Kernel DSL (Helion, Triton), PyTorch, Training Acceleration
 
       - layout: top
