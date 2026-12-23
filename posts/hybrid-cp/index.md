@@ -51,9 +51,9 @@ Three open hybrid models of similar size serve as running examples, one per recu
 
 | Model | Recurrent layer | Attention layer | Token-mixing layers | Parameters |
 | --- | --- | --- | --- | --- |
-| [Nemotron 3 Nano 30B-A3B](https://arxiv.org/abs/2512.20848) | Mamba-2 | Grouped-query attention (GQA) | 23 Mamba-2 + 6 GQA | 30B total, ~3.5B active |
+| [Nemotron 3 Nano 30B-A3B](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16) | Mamba-2 | Grouped-query attention (GQA) | 23 Mamba-2 + 6 GQA | 30B total, ~3.5B active |
 | [Qwen3.5-35B-A3B](https://huggingface.co/Qwen/Qwen3.5-35B-A3B-Base) | Gated DeltaNet (GDN) | Gated GQA (full attention) | 30 GDN + 10 attention (3:1) | 35B total, 3B active |
-| [Kimi Linear 48B-A3B](https://arxiv.org/abs/2510.26692) | Kimi Delta Attention (KDA) | Multi-head latent attention (MLA) | 20 KDA + 7 MLA (≈3:1) | 48B total, 3B active |
+| [Kimi Linear 48B-A3B](https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base) | Kimi Delta Attention (KDA) | Multi-head latent attention (MLA) | 20 KDA + 7 MLA (≈3:1) | 48B total, 3B active |
 
 All three are mixture-of-experts (MoE) models with roughly 3–3.5B active parameters, so they differ mainly in the recurrent layer, the attention variant, and how much attention they keep: about one in five token-mixing layers for Nemotron, one in four for Qwen and Kimi. Mamba-2’s state transition is a scalar per head, while GDN and KDA carry a d\_k×d\_k transition per head (d\_k is the per-head key dimension), which matters for the size of the messages exchanged by state passing (Section 2).
 
@@ -365,9 +365,9 @@ For long-context SBHD training, there is little reason not to use state passing 
 - [Megatron-LM #7545: Improvements of Kimi-K3-style hybrid model context parallel](https://github.com/NVIDIA/Megatron-LM/pull/7545)
 - [Megatron-LM (`main` @ `ca20760`): context-parallel layout conversion](https://github.com/NVIDIA/Megatron-LM/tree/ca20760ffb948f97f0f45369cf1c899adbd47ee9/megatron/core/context_parallel)
 - [DeltaProduct: Improving State-Tracking in Linear RNNs via Householder Products](https://arxiv.org/abs/2502.10297)
-- [Nemotron 3 Nano technical report](https://arxiv.org/abs/2512.20848)
+- [Nemotron 3 Nano 30B-A3B model card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16)
 - [Qwen3.5-35B-A3B model card](https://huggingface.co/Qwen/Qwen3.5-35B-A3B-Base)
-- [Kimi Linear technical report](https://arxiv.org/abs/2510.26692)
+- [Kimi Linear 48B-A3B model card](https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Base)
 - [Layerwise Repacking: Variable-Length Hybrid-Attention Training without an Extra Redistribution Pass](https://arxiv.org/abs/2610.35989)
 - [Unsloth #13920: Context parallel: Ulysses for Gated DeltaNet hybrids (Qwen3.5, Qwen3-Next)](https://github.com/unslothai/unsloth/pull/13920)
 - [Megatron: Context Parallel guide](https://docs.nvidia.com/megatron/parallelism-guide/context-parallel.md)
