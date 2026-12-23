@@ -79,7 +79,7 @@ content:
     content:
       - layout: top
         title: Mamba-2 Training Optimization <a name="mamba2_opt"></a>
-        caption: Aug 2026
+        caption: Aug 2026 - Present
         link: clova.ai/en/tech-blog/unlocking-the-potential-of-the-latest-gpus-optimizing-mamba-2-kernels-for-the-b200
         link_text: CLOVA Tech Blog
         # additional_links:
@@ -103,7 +103,11 @@ content:
             * Developed load balancing modes including **virtual chunking** to eliminate zigzag<->contiguous conversion communication
             * **1.2x-2.09x** speedup (vs. All-to-All CP) with full CUDA Graph capture support
             * Related deep-dive post: [How Context Parallelism Changes from Full Attention to Hybrid Models](https://shcho1118.github.io/posts/hybrid-cp/)
-          * Keywords: Collective Communication, CUDA, Distributed Training, GPU Kernel DSL (Helion), PyTorch, Training Acceleration
+          * Packing-Invariant Varlen SSD Training for Mamba-2 in Megatron-LM
+            * Responsible for adding varlen SSD backward Triton kernels and a packing-invariant packed (THD) training path to Megatron-LM [(Pull Request)](https://github.com/NVIDIA/Megatron-LM/pull/8854)
+            * Implemented in-tree varlen SSD backward kernels (`cu_chunk_seqlens` chunk addressing, int64 offsets) and a fused split + conv1d + varlen SSD autograd function with conv1d recomputation
+            * Integrated into `MambaMixer` with cached per-microbatch chunk layouts, achieving **bitwise packing invariance** (verified up to 8 GPUs with TP/CP/SP) and **bit-exact determinism** (ordered workspaces in deterministic mode)
+          * Keywords: Collective Communication, CUDA, Distributed Training, GPU Kernel DSL (Helion, Triton), PyTorch, Training Acceleration
 
       - layout: top
         title: DeepSeek Architecture Training Optimization <a name="deepseek_arch_opt"></a>
