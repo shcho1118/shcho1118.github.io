@@ -4,9 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title }} · {{ site.name }}</title>
-  {% if page.description %}
-  <meta name="description" content="{{ page.description }}">
-  {% endif %}
   {% if site.favicon %}
   <link rel="shortcut icon" type="image/x-icon" href="{{ site.favicon | relative_url }}">
   {% endif %}
@@ -18,25 +15,12 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
     onload="renderMathInElement(document.body, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false });"></script>
-  {% seo %}
-  <script>
-    (function() {
-      var saved = localStorage.getItem('theme');
-      if (saved === 'dark' || saved === 'light') {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
-    })();
-  </script>
+  {% seo title=false %}
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="topbar-brand" href="{{ '/' | relative_url }}">&larr; {{ site.name }}</a>
-      <nav class="topbar-nav" aria-label="Primary">
-        <a href="{{ '/#writing' | relative_url }}">Writing</a>
-        <a href="{{ '/#projects' | relative_url }}">Projects</a>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">Theme</button>
-      </nav>
     </div>
   </header>
   <main>
@@ -48,26 +32,5 @@
     <span>{{ site.name }}</span>
     <a href="{{ '/' | relative_url }}">Back to Portfolio</a>
   </footer>
-  <script>
-    (function() {
-      var btn = document.getElementById('theme-toggle');
-      if (!btn) return;
-      function getTheme() {
-        var explicit = document.documentElement.getAttribute('data-theme');
-        if (explicit) return explicit;
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      function syncLabel() {
-        btn.textContent = getTheme() === 'dark' ? 'Light' : 'Dark';
-      }
-      syncLabel();
-      btn.addEventListener('click', function() {
-        var next = getTheme() === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
-        syncLabel();
-      });
-    })();
-  </script>
 </body>
 </html>

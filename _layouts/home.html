@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ site.title }}</title>
-  <meta name="description" content="{{ site.description | strip_newlines | escape }}">
   {% if site.favicon %}
   <link rel="shortcut icon" type="image/x-icon" href="{{ site.favicon | relative_url }}">
   {% endif %}
@@ -12,15 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  {% seo %}
-  <script>
-    (function() {
-      var saved = localStorage.getItem('theme');
-      if (saved === 'dark' || saved === 'light') {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
-    })();
-  </script>
+  {% seo title=false %}
 </head>
 <body>
   <header class="topbar">
@@ -31,7 +22,6 @@
         <a href="#writing">Writing</a>
         <a href="#projects">Projects</a>
         <a href="#publications">Publications</a>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">Theme</button>
       </nav>
     </div>
   </header>
@@ -246,27 +236,5 @@
     <span>© {{ site.time | date: "%Y" }} {{ site.name }}</span>
     <span><a href="#about">Back to top ↑</a></span>
   </footer>
-
-  <script>
-    (function() {
-      var btn = document.getElementById('theme-toggle');
-      if (!btn) return;
-      function getTheme() {
-        var explicit = document.documentElement.getAttribute('data-theme');
-        if (explicit) return explicit;
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      function syncLabel() {
-        btn.textContent = getTheme() === 'dark' ? 'Light' : 'Dark';
-      }
-      syncLabel();
-      btn.addEventListener('click', function() {
-        var next = getTheme() === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
-        syncLabel();
-      });
-    })();
-  </script>
 </body>
 </html>

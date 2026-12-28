@@ -18,7 +18,7 @@ darkmode: auto
 # email: foobar@gmail.com
 github_username: shcho1118
 linkedin_username: sanghun-cho-04b02216b
-googlescholar_username: D847cGsAAAAJ
+# googlescholar_username: your_scholar_id
 orcid_username: 0009-0002-9511-5347
 
 # About
@@ -43,39 +43,37 @@ experience:
     url: https://www.navercloudcorp.com/
     role: AI Research Engineer
     period: Apr 2026 – Present
-    summary: Large-scale hybrid and SSM-based LLM training optimization on next-generation GPUs (NVIDIA B200).
     highlights:
       - >
-        Designed and upstreamed **State-Passing Context Parallelism** and **packing-invariant varlen SSD**
+        Designed and contributed **State-Passing Context Parallelism** and **packing-invariant varlen SSD**
         training for Mamba-2 in Megatron-LM, reducing CP communication from `O(local_seq)` to `O(1)`
         with **1.2x–2.09x** speedup over All-to-All CP, full CUDA Graph support, and bitwise packing invariance
-        verified up to 8 GPUs with TP/CP/SP ([details](#mamba2_opt)).
+        verified up to 8 GPUs with TP/CP/SP ([Mamba-2](#mamba2_opt)).
       - >
         Built an opt-in **Helion** kernel backend for Mamba-2 SSD with offline autotuning safe for CUDA Graph
         and distributed execution, delivering **1.33x** layer speedup and **1.12x** end-to-end speedup on B200
-        ([details](#mamba2_opt)).
+        ([Mamba-2](#mamba2_opt)).
 
   - company: Kakao Brain (now Kakao)
     url: https://www.kakaocorp.com/
     role: AI Research Engineer
     period: Aug 2021 – Mar 2026
-    summary: Training and inference performance optimization across LLMs, text-to-image, and protein folding.
     highlights:
       - >
         Accelerated DeepSeek-style training by adding **MLA backward** support to FlashAttention-3 (**1.1x–1.2x**
         speedup) and building custom FP8 non-GEMM kernels for DeepGEMM Grouped GEMM (**1.7x–36x** faster grouped
-        quantization, **3x** faster fused permutation + alignment vs. TransformerEngine) ([details](#deepseek_arch_opt)).
+        quantization, **3x** faster fused permutation + alignment vs. TransformerEngine) ([DeepSeek](#deepseek_arch_opt)).
       - >
         Implemented exact **sequence packing** with Context Parallelism (Striped Attention + RoPE) and minibatch
-        reordering for Data Parallelism in Megatron-LM (**1.06x–1.1x** long-context speedup) ([details](#seq_packing)).
+        reordering for Data Parallelism in Megatron-LM (**1.06x–1.1x** long-context speedup) ([Sequence Packing](#seq_packing)).
       - >
         Built LLM inference kernels including a **vLLM INT4 KV cache** Triton backend with inline PTX (**1.1x–1.63x**
         speedup, **3.87x** memory saving vs. xFormers) and **Marlin W4A16** with scaled zero-point integrated into
-        Hugging Face Optimum Quanto (**2.2x** vs. PyTorch, **1.3x** vs. AWQ) ([details](#int4_kv_cache), [Marlin](#marlin_sz)).
+        Hugging Face Optimum Quanto (**2.2x** vs. PyTorch, **1.3x** vs. AWQ) ([vLLM INT4 KV](#int4_kv_cache), [Marlin](#marlin_sz)).
       - >
         Upstreamed hardware-efficient **ALiBi** into FlashAttention-2 (**3x–5x** speedup) and optimized large-scale
         bio/T2I training in Solvent (**30%** faster & lower memory) and minDALL-E (FSDP + PowerSGD)
-        ([details](#alibi_fa), [Solvent](#solvent), [minDALL-E](#mindalle)).
+        ([ALiBi](#alibi_fa), [Solvent](#solvent), [minDALL-E](#mindalle)).
 
 # Writing & Talks
 writing:
@@ -166,7 +164,7 @@ projects:
         across expert groups in a single launch, delivering **1.7x–36x** speedup over
         [TransformerEngine](https://github.com/NVIDIA/TransformerEngine/blob/06947e87b5511f8ad69ccd00286de9227f0fad24/transformer_engine/pytorch/csrc/extensions/cast.cpp#L87).
       - >
-        **Fused Permutation + 128-Alignment Kernel**: Combined token permutation with the 128-byte per-group alignment
+        **Fused Permutation + 128-Alignment Kernel**: Combined token permutation with the 128-alignment per group
         required by DeepGEMM FP8 Grouped GEMM, achieving **3x** speedup over TransformerEngine's separate
         [permutation](https://github.com/NVIDIA/TransformerEngine/blob/06947e87b5511f8ad69ccd00286de9227f0fad24/transformer_engine/common/permutation/permutation.cu)
         and [alignment](https://github.com/NVIDIA/TransformerEngine/blob/06947e87b5511f8ad69ccd00286de9227f0fad24/transformer_engine/pytorch/csrc/extensions/padding.cpp)

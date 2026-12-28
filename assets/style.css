@@ -17,7 +17,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
     --bg: #141619;
     --bg-subtle: #1c1f24;
     --bg-hover: #252930;
@@ -32,22 +32,6 @@
     --accent-text: #93c5fd;
     --img-bg: #ffffff;
   }
-}
-
-:root[data-theme="dark"] {
-  --bg: #141619;
-  --bg-subtle: #1c1f24;
-  --bg-hover: #252930;
-  --text: #e6e8eb;
-  --text-secondary: #b8bec7;
-  --muted: #8b949e;
-  --border: #2a2f37;
-  --border-strong: #3a414c;
-  --link: #60a5fa;
-  --link-hover: #93c5fd;
-  --accent-soft: rgba(96, 165, 250, 0.12);
-  --accent-text: #93c5fd;
-  --img-bg: #ffffff;
 }
 
 * {
@@ -140,27 +124,6 @@ code {
 .topbar-nav a:hover {
   color: var(--text);
   text-decoration: none;
-}
-
-.theme-toggle {
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--muted);
-  cursor: pointer;
-  padding: 4px 8px;
-  font-size: 13px;
-  line-height: 1.2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-}
-
-.theme-toggle:hover {
-  color: var(--text);
-  border-color: var(--border-strong);
-  background: var(--bg-subtle);
 }
 
 /* Main container */
@@ -731,7 +694,6 @@ footer a:hover {
 /* Print stylesheet for clean PDF export */
 @media print {
   .topbar,
-  .theme-toggle,
   footer {
     display: none !important;
   }
