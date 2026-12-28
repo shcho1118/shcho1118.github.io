@@ -84,7 +84,7 @@ writing:
     summary: Analyzing how CP shifts from communication volume to layout compatibility across full attention, recurrent layers (Mamba-2, GDN, KDA), hybrids, and SBHD vs. packed THD.
 
   - title: "Unlocking the Potential of the Latest GPUs: Optimizing Mamba-2 Kernels for the B200"
-    date: 2026
+    date: Sep 2026
     venue: CLOVA Tech Blog
     kind: Tech Blog
     url: https://clova.ai/en/tech-blog/unlocking-the-potential-of-the-latest-gpus-optimizing-mamba-2-kernels-for-the-b200
