@@ -169,7 +169,7 @@ projects:
         [permutation](https://github.com/NVIDIA/TransformerEngine/blob/06947e87b5511f8ad69ccd00286de9227f0fad24/transformer_engine/common/permutation/permutation.cu)
         and [alignment](https://github.com/NVIDIA/TransformerEngine/blob/06947e87b5511f8ad69ccd00286de9227f0fad24/transformer_engine/pytorch/csrc/extensions/padding.cpp)
         passes.
-    tags: [CUDA, FP8, FlashAttention-3, DeepGEMM, Training Acceleration]
+    tags: [CUDA, FP8, FlashAttention-3, DeepGEMM]
 
   - id: seq_packing
     title: Sequence Packing for Distributed Training in Megatron-LM
@@ -190,16 +190,13 @@ projects:
     title: vLLM INT4 KV Cache Attention Backend
     period: Feb 2025
     summary: INT4 KV cache quantization backend for memory-efficient long-context LLM inference.
-    links:
-      - label: vLLM
-        url: https://github.com/vllm-project/vllm
     highlights:
       - >
         Built an INT4 KV cache attention backend inside vLLM supporting prefix KV caching and chunked prefill.
       - >
         Developed a custom Triton attention kernel using inline PTX assembly for fast INT4 → FP16/BF16 dequantization,
         achieving **1.1x–1.63x** speedup and **3.87x** memory saving over the xFormers backend.
-    tags: [PTX Assembly, Triton, vLLM, Inference Acceleration]
+    tags: [PTX Assembly, Triton, vLLM, KV Cache Quantization]
 
   - id: attn_z_loss
     title: Fused Attention Z-loss
@@ -212,7 +209,7 @@ projects:
         intermediate logit materialization at long sequence lengths.
       - >
         Delivered **7x–14x** speedup and **63x–2900x** memory saving over unfused implementations.
-    tags: [Triton, Kernel Fusion, Training Acceleration]
+    tags: [Triton, Kernel Fusion, PyTorch]
 
   - id: marlin_sz
     title: Marlin with Scaled Zero-Point
@@ -232,7 +229,7 @@ projects:
       - >
         Integrated into `huggingface/optimum-quanto`, achieving **2.2x** speedup over PyTorch native and **1.3x**
         over the [AWQ CUDA kernel](https://github.com/mit-han-lab/llm-awq/tree/main/awq/kernels/csrc/quantization_new).
-    tags: [CUDA, Quantization, Inference Acceleration]
+    tags: [CUDA, Quantization, W4A16]
 
   - id: alibi_fa
     title: ALiBi FlashAttention
@@ -249,7 +246,7 @@ projects:
       - >
         Upstreamed on-the-fly [ALiBi](https://arxiv.org/abs/2108.12409) bias computation inside FlashAttention-2
         using CUTLASS, eliminating bias tensor memory traffic for a **3x–5x** speedup.
-    tags: [CUDA, CUTLASS, FlashAttention-2, Training Acceleration]
+    tags: [CUDA, CUTLASS, FlashAttention-2]
 
   - id: solvent
     title: Solvent — Protein Folding Framework
