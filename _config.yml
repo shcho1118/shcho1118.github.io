@@ -89,7 +89,6 @@ writing:
     date: Jan 2026
     venue: Kakao Tech Blog
     kind: Tech Blog
-    lang: KR
     url: https://tech.kakao.com/posts/807
 
   - title: "ALiBi FlashAttention: Speeding up ALiBi 3–5x with a Hardware-Efficient Implementation"
@@ -104,7 +103,6 @@ writing:
     date: Dec 2022
     venue: if(kakao) 2022
     kind: Talk
-    lang: KR
     url: https://speakerdeck.com/kakao/koggirireul-gpue-neohneun-beob
 
 # Projects
