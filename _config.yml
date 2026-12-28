@@ -89,8 +89,8 @@ writing:
     kind: Tech Blog
     url: https://clova.ai/en/tech-blog/unlocking-the-potential-of-the-latest-gpus-optimizing-mamba-2-kernels-for-the-b200
 
-  - title: DeepSeek Architecture Training Optimization
-    date: Sep 2025
+  - title: "Kanana-2 개발기 (1): Pre-training에서의 의사결정들을 중심으로"
+    date: Jan 2026
     venue: Kakao Tech Blog
     kind: Tech Blog
     url: https://tech.kakao.com/posts/807
