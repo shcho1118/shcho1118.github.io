@@ -45,13 +45,11 @@ experience:
     highlights:
       - >
         Designed and contributed **State-Passing Context Parallelism** and **packing-invariant varlen SSD**
-        training for Mamba-2 in Megatron-LM, reducing CP communication from `O(local_seq)` to `O(1)`
-        with **1.2x–2.09x** speedup over All-to-All CP, full CUDA Graph support, and bitwise packing invariance
-        verified up to 8 GPUs with TP/CP/SP ([Mamba-2](#mamba2_opt)).
+        training for Mamba-2 in Megatron-LM, cutting CP communication to sequence-length-independent state
+        passing (**1.2x–2.09x** speedup over All-to-All CP, CUDA Graph safe) ([Mamba-2](#mamba2_opt)).
       - >
-        Built an opt-in **Helion** kernel backend for Mamba-2 SSD with offline autotuning safe for CUDA Graph
-        and distributed execution, delivering **1.33x** layer speedup and **1.12x** end-to-end speedup on B200
-        ([Mamba-2](#mamba2_opt)).
+        Built an opt-in **Helion** kernel backend for Mamba-2 SSD with offline autotuning, delivering **1.33x**
+        layer and **1.12x** end-to-end training speedup on NVIDIA B200 ([Mamba-2](#mamba2_opt)).
 
   - company: Kakao Brain (now Kakao)
     url: https://www.kakaocorp.com/
@@ -59,20 +57,18 @@ experience:
     period: Aug 2021 – Mar 2026
     highlights:
       - >
-        Accelerated DeepSeek-style training by adding **MLA backward** support to FlashAttention-3 (**1.1x–1.2x**
-        speedup) and building custom FP8 non-GEMM kernels for DeepGEMM Grouped GEMM (**1.7x–36x** faster grouped
-        quantization, **3x** faster fused permutation + alignment vs. TransformerEngine) ([DeepSeek](#deepseek_arch_opt)).
+        **LLM Training Systems**: Accelerated DeepSeek-style MLA and FP8 MoE training (FlashAttention-3 MLA
+        backward, custom DeepGEMM FP8 kernels), upstreamed hardware-efficient **ALiBi** to FlashAttention-2
+        (**3x–5x** speedup), and built exact sequence packing for Megatron-LM CP/DP
+        ([DeepSeek](#deepseek_arch_opt), [Sequence Packing](#seq_packing), [ALiBi](#alibi_fa)).
       - >
-        Implemented exact **sequence packing** with Context Parallelism (Striped Attention + RoPE) and minibatch
-        reordering for Data Parallelism in Megatron-LM (**1.06x–1.1x** long-context speedup) ([Sequence Packing](#seq_packing)).
+        **LLM Inference Kernels**: Built a **vLLM INT4 KV cache** Triton/PTX backend (**3.87x** memory saving,
+        **1.1x–1.63x** speedup) and **Marlin W4A16** with scaled zero-point integrated into Hugging Face
+        Optimum Quanto (**2.2x** vs. PyTorch) ([vLLM INT4 KV](#int4_kv_cache), [Marlin](#marlin_sz)).
       - >
-        Built LLM inference kernels including a **vLLM INT4 KV cache** Triton backend with inline PTX (**1.1x–1.63x**
-        speedup, **3.87x** memory saving vs. xFormers) and **Marlin W4A16** with scaled zero-point integrated into
-        Hugging Face Optimum Quanto (**2.2x** vs. PyTorch, **1.3x** vs. AWQ) ([vLLM INT4 KV](#int4_kv_cache), [Marlin](#marlin_sz)).
-      - >
-        Upstreamed hardware-efficient **ALiBi** into FlashAttention-2 (**3x–5x** speedup) and optimized large-scale
-        bio/T2I training in Solvent (**30%** faster & lower memory) and minDALL-E (FSDP + PowerSGD)
-        ([ALiBi](#alibi_fa), [Solvent](#solvent), [minDALL-E](#mindalle)).
+        **Multi-Domain Training Optimization**: Improved end-to-end speed and memory by **30%** in protein
+        folding (Solvent) via CUDA/Triton fusion, and scaled 1.3B text-to-image training (minDALL-E) with
+        FSDP + PowerSGD ([Solvent](#solvent), [minDALL-E](#mindalle)).
 
 # Writing & Talks
 writing:
@@ -93,6 +89,7 @@ writing:
     date: Jan 2026
     venue: Kakao Tech Blog
     kind: Tech Blog
+    lang: KR
     url: https://tech.kakao.com/posts/807
 
   - title: "ALiBi FlashAttention: Speeding up ALiBi 3–5x with a Hardware-Efficient Implementation"
@@ -107,6 +104,7 @@ writing:
     date: Dec 2022
     venue: if(kakao) 2022
     kind: Talk
+    lang: KR
     url: https://speakerdeck.com/kakao/koggirireul-gpue-neohneun-beob
 
 # Projects

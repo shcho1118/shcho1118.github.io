@@ -132,6 +132,7 @@
             {% endif %}
             <div class="writing-meta">
               <span class="badge">{{ post.kind }}</span>
+              {% if post.lang %}<span class="badge badge-muted">{{ post.lang }}</span>{% endif %}
               <span>{{ post.venue }}</span>
               {% if post.secondary_url %}
               <span>· <a href="{{ post.secondary_url }}" target="_blank" rel="noopener noreferrer">{{ post.secondary_label }}</a></span>
