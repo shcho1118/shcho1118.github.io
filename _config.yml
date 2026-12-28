@@ -121,11 +121,11 @@ projects:
     links:
       - label: CLOVA Tech Blog
         url: https://clova.ai/en/tech-blog/unlocking-the-potential-of-the-latest-gpus-optimizing-mamba-2-kernels-for-the-b200
-      - label: Mamba PR #1012
+      - label: "Mamba PR #1012"
         url: https://github.com/state-spaces/mamba/pull/1012
-      - label: Megatron-LM PR #6808
+      - label: "Megatron-LM PR #6808"
         url: https://github.com/NVIDIA/Megatron-LM/pull/6808
-      - label: Megatron-LM PR #8854
+      - label: "Megatron-LM PR #8854"
         url: https://github.com/NVIDIA/Megatron-LM/pull/8854
     highlights:
       - >
@@ -154,7 +154,7 @@ projects:
     links:
       - label: Kakao Tech Blog
         url: https://tech.kakao.com/posts/807
-      - label: FlashAttention PR #1604
+      - label: "FlashAttention PR #1604"
         url: https://github.com/Dao-AILab/flash-attention/pull/1604
     highlights:
       - >
@@ -243,7 +243,7 @@ projects:
     links:
       - label: PLI Blog
         url: https://pli.princeton.edu/blog/2024/alibi-flashattention-speeding-alibi-3-5x-hardware-efficient-implementation
-      - label: FlashAttention PR #540
+      - label: "FlashAttention PR #540"
         url: https://github.com/Dao-AILab/flash-attention/pull/540
       - label: Kakao Brain Blog
         url: https://blog.kakaobrain.com/news/tech/1395
@@ -338,10 +338,6 @@ education:
 markdown: kramdown
 kramdown:
   input: GFM
-
-sass:
-  sass_dir: _sass
-  style: compressed
 
 plugins:
   - jekyll-seo-tag
