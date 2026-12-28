@@ -30,12 +30,11 @@ about: |
   FlashAttention, vLLM, and Optimum Quanto**.
 
 skills:
-  - Distributed Training (CP, SP, TP, FSDP)
+  - Distributed Training
   - Collective Communication
-  - GPU Kernel DSL (Triton, Helion)
-  - CUDA / CUTLASS / PTX
+  - GPU Kernel DSL
+  - CUDA
   - Computer Architecture
-  - PyTorch
 
 # Experience
 experience:
